@@ -1,8 +1,11 @@
 using UnityEngine;
+using System;
 
 public class Target : MonoBehaviour
 {
     public int health = 150;
+
+    public Action OnDeath;
 
     public void TakeDamage(int damage)
     {
@@ -11,7 +14,13 @@ public class Target : MonoBehaviour
 
         if (health <= 0)
         {
-            Destroy(gameObject);
+            Die();
         }
+    }
+
+    void Die()
+    {
+        OnDeath?.Invoke(); // notify spawner
+        Destroy(gameObject);
     }
 }
