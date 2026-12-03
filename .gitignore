@@ -56,3 +56,7 @@ ServerData/
 # Generated DLLs
 *.dll
 *.exe
+
+# Third-party Unity Asset Store source packs (not distributed)
+/Assets/Downloaded/
+/Assets/Downloaded.meta
